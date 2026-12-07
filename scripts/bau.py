@@ -61,6 +61,7 @@ FARBEN = {
     "rot": "#c8302c", "signalrot": "#b81e1e", "orange": "#e07b39", "gelb": "#f0c419",
     "gruen": "#2f8a4c", "dunkelgruen": "#1f5a35", "notgruen": "#17b26a", "tafelgruen": "#2d4a3c",
     "blau": "#2f6fd6", "dunkelblau": "#1e3a73", "hellblau": "#8fd3ff", "tuerkis": "#2ec4c0",
+    "lila": "#6a4c9c", "lcd": "#b4c29c", "brillenglas": "#4f6070",
 }
 
 # (Rauheit, Metall, Klarlack) – nur fürs Aussehen in Blender und in den Vorschaubildern
@@ -576,6 +577,22 @@ class Modell:
         self._uebernehmen(tb, M)
         return g
 
+    def netz(self, punkte, flaechen, mats, glatt=None, gruppe=None, M=None):
+        """Zusammenhängendes Netz aus Ecken und Flächen (Indexlisten, gegen den Uhrzeigersinn von außen).
+        Gemeinsame Ecken → weiche Schattierung über Flächen und Materialgrenzen hinweg.
+        mats: ein Material für alles oder eine Liste mit einem Material pro Fläche."""
+        tb, gl, fl, uvl = self._neu()
+        vs = [tb.verts.new(p) for p in punkte]
+        alle = []
+        for i, idx in enumerate(flaechen):
+            f = tb.faces.new([vs[j] for j in idx])
+            f.material_index = self.mi(mats[i] if isinstance(mats, (list, tuple)) else mats)
+            alle.append(f)
+        g = self._faces_setzen(tb, alle, None, gruppe, glatt)
+        self._glaetten(tb, glatt)
+        self._uebernehmen(tb, M)
+        return g
+
     # --- abgeleitete Bausteine --------------------------------------------------------
 
     def rf(self, seite, wert, a, b, mat, gruppe=None, M=None, uv=None):
@@ -694,7 +711,9 @@ class Modell:
             return
         xs = [v.co.x for v in self.bm.verts]
         ys = [v.co.y for v in self.bm.verts]
-        dx, dy = -(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2
+        # auf ganze Millimeter, damit Maße im mm-Raster beim Export nicht auf x,5 mm landen
+        dx = round(-(min(xs) + max(xs)) / 2 * 1000) / 1000
+        dy = round(-(min(ys) + max(ys)) / 2 * 1000) / 1000
         for v in self.bm.verts:
             v.co.x += dx
             v.co.y += dy

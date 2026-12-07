@@ -409,18 +409,21 @@ def _blick(az, el):
     return Vector((math.cos(el) * math.sin(az), -math.cos(el) * math.cos(az), math.sin(el)))
 
 
-def vorschau_rendern(coll, pfad, st, alle):
+def vorschau_rendern(coll, pfad, st, alle, art=None, hinten=False):
+    """Ein Vorschaubild von coll. hinten=True: zur Kontrolle von hinten (ohne Wand)."""
     for c in alle:
         c.hide_render = (c != coll)
     mid = coll.name
-    art = spez.SPEZ.get(mid, {}).get("art", "frei")
+    if art is None:
+        art = spez.SPEZ.get(mid, {}).get("art", "frei")
     objekte = [o for o in coll.all_objects if o.type == 'MESH']
     mn, mx = _grenzen(objekte)
     mitte = (mn + mx) / 2
+    dreh = 180 if hinten else 0
     if art == "decke":
-        d = _blick(28, -24)                      # von vorne unten
+        d = _blick(28 + dreh, -24)               # von vorne unten
     else:
-        d = _blick(32, 30)                       # schräg von vorne oben (Kamera bei −Y, etwas rechts)
+        d = _blick(32 + dreh, 30)                # schräg von vorne oben (Kamera bei −Y, etwas rechts)
     rot = (-d).to_track_quat('-Z', 'Y')
     Rm = rot.to_matrix()
     rechts, oben, vor = Rm @ Vector((1, 0, 0)), Rm @ Vector((0, 1, 0)), Rm @ Vector((0, 0, -1))
@@ -441,7 +444,7 @@ def vorschau_rendern(coll, pfad, st, alle):
     lampe.data.energy = VORSCHAU["lampe_kraft"] * ab * ab
     lampe.data.spot_size = math.radians(VORSCHAU["sichtwinkel"] * 1.5)
     st["boden"].location = (mitte.x, mitte.y, 0.0)
-    st["wand"].hide_render = art not in ("wand",)
+    st["wand"].hide_render = art not in ("wand",) or hinten
     st["wand"].location = (mitte.x, 0.0, 0.0) if art == "wand" else (0, 0, 0)
     off = Vector(coll.instance_offset)
     st["wand"].location.y = off.y
@@ -483,13 +486,13 @@ class VorschauJob:
         bpy.context.scene.render.filepath = "//../previews/"   # kein absoluter Pfad in der .blend
 
 
-def uebersicht(ids, ziel, spalten=6, kachel=256):
-    """Kontaktbogen aus previews/<id>.png (zum Ansehen, nicht fürs Repo)."""
+def uebersicht(ids, ziel, spalten=6, kachel=256, ordner=None):
+    """Kontaktbogen aus <ordner>/<id>.png, Standard previews/ (zum Ansehen, nicht fürs Repo)."""
     import numpy as np
-    repo = repo_ordner()
+    ordner = ordner or os.path.join(repo_ordner(), "previews")
     bilder = []
     for mid in ids:
-        p = os.path.join(repo, "previews", mid + ".png")
+        p = os.path.join(ordner, mid + ".png")
         if not os.path.exists(p):
             continue
         img = bpy.data.images.load(p, check_existing=False)
