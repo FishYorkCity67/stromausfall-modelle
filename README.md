@@ -90,7 +90,7 @@ nur der Teil vor dem Punkt.
 ## Modelle
 
 <!-- MODELLE -->
-10 von 68 Modellen, zusammen 2.183 Dreiecke, `models.json` 0,14 MB.
+21 von 68 Modellen, zusammen 5.734 Dreiecke, `models.json` 0,29 MB.
 
 ### Fenster und Türen
 
@@ -117,7 +117,23 @@ nur der Teil vor dem Punkt.
 | <img src="previews/stuhl.png" width="128" alt="Schulstuhl"> | **Schulstuhl**<br>`stuhl` | 264 / 300 | 0,42 × 0,46 × 0,86 | metall, plastik |
 | <img src="previews/tafel.png" width="128" alt="Tafel"> | **Tafel**<br>`tafel` | 198 / 1200 | 4,00 × 0,12 × 1,32 | metall, stoff, tafel |
 
-Noch nicht fertig (58): `handy`, `schluessel`, `federmaeppchen`, `turnbeutel`, `taschenrechner`, `brille`, `trinkflasche`, `kopfhoerer`, `cap`, `ball`, `batterie`, `tuer_schild`, `stahltuer`, `glastuer`, `notausgang_schild`, `notausgang_haengend`, `bank`, `garderobe`, `jacke`, `pinnwand`, `feuerloescher`, `muelleimer`, `lehrerpult`, `wanduhr`, `schrank`, `laborbank`, `hocker`, `skelett`, `aquarium`, `monitor`, `tastatur`, `pc`, `serverschrank`, `tisch_gross`, `kaffeemaschine`, `theke`, `postfaecher`, `mensa_tisch`, `mensa_bank`, `essensausgabe`, `getraenkeautomat`, `tablett`, `buecherregal`, `lesetisch`, `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
+### Verlorene Sachen
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/handy.png" width="128" alt="Handy"> | **Handy**<br>`handy` | 240 / 400 | 0,082 × 0,160 × 0,012 | leuchtend, plastik |
+| <img src="previews/schluessel.png" width="128" alt="Schlüsselbund"> | **Schlüsselbund**<br>`schluessel` | 388 / 400 | 0,173 × 0,081 × 0,006 | chrom, metall, plastik, schild |
+| <img src="previews/federmaeppchen.png" width="128" alt="Federmäppchen"> | **Federmäppchen**<br>`federmaeppchen` | 247 / 400 | 0,241 × 0,080 × 0,085 | holz, lack, metall, plastik, stoff |
+| <img src="previews/turnbeutel.png" width="128" alt="Turnbeutel"> | **Turnbeutel**<br>`turnbeutel` | 344 / 400 | 0,36 × 0,43 × 0,05 | plastik, stoff |
+| <img src="previews/taschenrechner.png" width="128" alt="Taschenrechner"> | **Taschenrechner**<br>`taschenrechner` | 388 / 400 | 0,090 × 0,160 × 0,020 | leuchtend, plastik |
+| <img src="previews/brille.png" width="128" alt="Brille"> | **Brille**<br>`brille` | 340 / 400 | 0,128 × 0,027 × 0,044 | chrom, lack, plastik |
+| <img src="previews/trinkflasche.png" width="128" alt="Trinkflasche"> | **Trinkflasche**<br>`trinkflasche` | 348 / 400 | 0,068 × 0,068 × 0,235 | lack, plastik |
+| <img src="previews/kopfhoerer.png" width="128" alt="Kopfhörer"> | **Kopfhörer**<br>`kopfhoerer` | 324 / 400 | 0,200 × 0,084 × 0,168 | metall, plastik, stoff |
+| <img src="previews/cap.png" width="128" alt="Kappe"> | **Kappe**<br>`cap` | 332 / 400 | 0,188 × 0,287 × 0,112 | stoff |
+| <img src="previews/ball.png" width="128" alt="Fußball"> | **Fußball**<br>`ball` | 360 / 400 | 0,216 × 0,220 × 0,220 | plastik |
+| <img src="previews/batterie.png" width="128" alt="Batterie (Typ D)"> | **Batterie (Typ D)**<br>`batterie` | 240 / 400 | 0,100 × 0,046 × 0,045 | chrom, lack, metall |
+
+Noch nicht fertig (47): `tuer_schild`, `stahltuer`, `glastuer`, `notausgang_schild`, `notausgang_haengend`, `bank`, `garderobe`, `jacke`, `pinnwand`, `feuerloescher`, `muelleimer`, `lehrerpult`, `wanduhr`, `schrank`, `laborbank`, `hocker`, `skelett`, `aquarium`, `monitor`, `tastatur`, `pc`, `serverschrank`, `tisch_gross`, `kaffeemaschine`, `theke`, `postfaecher`, `mensa_tisch`, `mensa_bank`, `essensausgabe`, `getraenkeautomat`, `tablett`, `buecherregal`, `lesetisch`, `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
 <!-- /MODELLE -->
 
 ## Skripte
@@ -132,6 +148,7 @@ Gebaut und geprüft mit Blender 5.2.
 | `scripts/build_models.py` | baut die Modelle in Blender in ihre Collections |
 | `scripts/export_models.py` | schreibt `models.json`, `models/`, `glb/` und `previews/` |
 | `scripts/check_models.py` | prüft `models.json` ohne Blender (Format, Grenzen, Maße, Ausrichtung) |
+| `scripts/pruefbilder.py` | Kontrollbilder beim Bauen: Nachbau aus `models.json`, Ansicht von hinten, Türen an ihren Andockpunkten |
 | `scripts/readme.py` | schreibt die Modellliste in diese README |
 
 ```
