@@ -191,6 +191,37 @@ def rund_rechteck(x0, y0, x1, y1, r, seg=3):
     return pts
 
 
+def ring(x0, y0, x1, y1, r, z, seg=3, einzug=0.0):
+    """Abgerundetes Rechteck als 3D-Ring auf Höhe z (gegen den Uhrzeigersinn von oben), optional eingezogen."""
+    e = einzug
+    return [(x, y, z) for x, y in rund_rechteck(x0 + e, y0 + e, x1 - e, y1 - e, max(r - e, 0.0005), seg)]
+
+
+def rechteck_xz(x0, z0, x1, z1, y):
+    """Rechteck in der XZ-Ebene auf Tiefe y, von vorne (−Y) gesehen gegen den Uhrzeigersinn."""
+    return [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
+
+
+def flach_radius(r, seg):
+    """Eckradius eines seg-Ecks, dessen Seitenflächen den Abstand r von der Achse haben."""
+    return r / math.cos(math.pi / seg)
+
+
+def ikosaeder():
+    """Ecken (Einheitskugel) und Dreiecke (nach außen gedreht) eines Ikosaeders."""
+    p = (1 + 5 ** 0.5) / 2
+    v = [(-1, p, 0), (1, p, 0), (-1, -p, 0), (1, -p, 0), (0, -1, p), (0, 1, p),
+         (0, -1, -p), (0, 1, -p), (p, 0, -1), (p, 0, 1), (-p, 0, -1), (-p, 0, 1)]
+    f = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2),
+         (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5),
+         (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+    v = [V(x).normalized() for x in v]
+    for i, (a, b, c) in enumerate(f):
+        if (v[b] - v[a]).cross(v[c] - v[a]).dot(v[a] + v[b] + v[c]) < 0:
+            f[i] = (a, c, b)
+    return v, f
+
+
 def flaeche_2d(pts):
     return 0.5 * sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
                      for i in range(len(pts)))
