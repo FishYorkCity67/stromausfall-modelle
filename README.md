@@ -90,7 +90,7 @@ nur der Teil vor dem Punkt.
 ## Modelle
 
 <!-- MODELLE -->
-21 von 68 Modellen, zusammen 5.734 Dreiecke, `models.json` 0,29 MB.
+35 von 68 Modellen, zusammen 9.490 Dreiecke, `models.json` 0,51 MB.
 
 ### Fenster und Türen
 
@@ -101,6 +101,11 @@ nur der Teil vor dem Punkt.
 | <img src="previews/tuer_blatt.png" width="128" alt="Klassenzimmertür"> | **Klassenzimmertür**<br>`tuer_blatt` | 288 / 300 | 1,05 × 0,19 × 2,12 | chrom, glas, holz, metall, plastik |
 | <img src="previews/deckenlampe.png" width="128" alt="Rasterleuchte"> | **Rasterleuchte**<br>`deckenlampe` | 98 / 120 | 1,29 × 0,29 × 0,09 | leuchtend, metall |
 | <img src="previews/heizkoerper.png" width="128" alt="Heizkörper"> | **Heizkörper**<br>`heizkoerper` | 357 / 400 | 1,70 × 0,10 × 0,51 | chrom, metall, plastik |
+| <img src="previews/tuer_schild.png" width="128" alt="Türschild"> | **Türschild**<br>`tuer_schild` | 42 / 1200 | 0,44 × 0,01 × 0,11 | metall, schild |
+| <img src="previews/stahltuer.png" width="128" alt="Notausgangstür"> | **Notausgangstür**<br>`stahltuer` | 184 / 1200 | 1,10 × 0,12 × 2,15 | lack, metall, plastik |
+| <img src="previews/glastuer.png" width="128" alt="Glastür (Haupteingang)"> | **Glastür (Haupteingang)**<br>`glastuer` | 254 / 1200 | 2,10 × 0,13 × 2,45 | chrom, glas, metall |
+| <img src="previews/notausgang_schild.png" width="128" alt="Notausgang-Schild"> | **Notausgang-Schild**<br>`notausgang_schild` | 44 / 1200 | 0,60 × 0,05 × 0,15 | leuchtend, plastik, schild |
+| <img src="previews/notausgang_haengend.png" width="128" alt="Notausgang-Schild (hängend)"> | **Notausgang-Schild (hängend)**<br>`notausgang_haengend` | 168 / 1200 | 0,60 × 0,05 × 0,57 | leuchtend, metall, plastik, schild |
 
 ### Flur
 
@@ -108,6 +113,12 @@ nur der Teil vor dem Punkt.
 |---|---|---:|---|---|
 | <img src="previews/spind.png" width="128" alt="Spind"> | **Spind**<br>`spind` | 166 / 260 | 0,50 × 0,42 × 1,86 | chrom, metall |
 | <img src="previews/spind_tuer.png" width="128" alt="Spindtür"> | **Spindtür**<br>`spind_tuer` | 114 / 120 | 0,48 × 0,04 × 1,76 | lack, metall, plastik, schild |
+| <img src="previews/bank.png" width="128" alt="Flurbank"> | **Flurbank**<br>`bank` | 244 / 1200 | 1,60 × 0,40 × 0,46 | holz, metall |
+| <img src="previews/garderobe.png" width="128" alt="Garderobe"> | **Garderobe**<br>`garderobe` | 858 / 1200 | 1,80 × 0,12 × 0,10 | chrom, holz, plastik |
+| <img src="previews/jacke.png" width="128" alt="Jacke"> | **Jacke**<br>`jacke` | 382 / 1200 | 0,44 × 0,14 × 0,65 | metall, stoff |
+| <img src="previews/pinnwand.png" width="128" alt="Pinnwand"> | **Pinnwand**<br>`pinnwand` | 254 / 1200 | 1,60 × 0,03 × 0,95 | holz, metall, plastik, schild |
+| <img src="previews/feuerloescher.png" width="128" alt="Feuerlöscher"> | **Feuerlöscher**<br>`feuerloescher` | 484 / 1200 | 0,19 × 0,20 × 0,62 | chrom, lack, metall, plastik |
+| <img src="previews/muelleimer.png" width="128" alt="Mülleimer"> | **Mülleimer**<br>`muelleimer` | 232 / 1200 | 0,32 × 0,32 × 0,40 | lack, plastik |
 
 ### Klassenzimmer
 
@@ -116,6 +127,9 @@ nur der Teil vor dem Punkt.
 | <img src="previews/schueler_tisch.png" width="128" alt="Schülertisch"> | **Schülertisch**<br>`schueler_tisch` | 224 / 260 | 1,30 × 0,60 × 0,75 | holz, metall, plastik |
 | <img src="previews/stuhl.png" width="128" alt="Schulstuhl"> | **Schulstuhl**<br>`stuhl` | 264 / 300 | 0,42 × 0,46 × 0,86 | metall, plastik |
 | <img src="previews/tafel.png" width="128" alt="Tafel"> | **Tafel**<br>`tafel` | 198 / 1200 | 4,00 × 0,12 × 1,32 | metall, stoff, tafel |
+| <img src="previews/lehrerpult.png" width="128" alt="Lehrerpult"> | **Lehrerpult**<br>`lehrerpult` | 218 / 1200 | 1,40 × 0,75 × 0,76 | chrom, holz, metall, plastik |
+| <img src="previews/wanduhr.png" width="128" alt="Wanduhr"> | **Wanduhr**<br>`wanduhr` | 234 / 1200 | 0,38 × 0,06 × 0,38 | lack, plastik, schild |
+| <img src="previews/schrank.png" width="128" alt="Klassenschrank"> | **Klassenschrank**<br>`schrank` | 158 / 1200 | 2,00 × 0,50 × 1,09 | chrom, holz, metall |
 
 ### Verlorene Sachen
 
@@ -133,7 +147,7 @@ nur der Teil vor dem Punkt.
 | <img src="previews/ball.png" width="128" alt="Fußball"> | **Fußball**<br>`ball` | 360 / 400 | 0,216 × 0,220 × 0,220 | plastik |
 | <img src="previews/batterie.png" width="128" alt="Batterie (Typ D)"> | **Batterie (Typ D)**<br>`batterie` | 240 / 400 | 0,100 × 0,046 × 0,045 | chrom, lack, metall |
 
-Noch nicht fertig (47): `tuer_schild`, `stahltuer`, `glastuer`, `notausgang_schild`, `notausgang_haengend`, `bank`, `garderobe`, `jacke`, `pinnwand`, `feuerloescher`, `muelleimer`, `lehrerpult`, `wanduhr`, `schrank`, `laborbank`, `hocker`, `skelett`, `aquarium`, `monitor`, `tastatur`, `pc`, `serverschrank`, `tisch_gross`, `kaffeemaschine`, `theke`, `postfaecher`, `mensa_tisch`, `mensa_bank`, `essensausgabe`, `getraenkeautomat`, `tablett`, `buecherregal`, `lesetisch`, `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
+Noch nicht fertig (33): `laborbank`, `hocker`, `skelett`, `aquarium`, `monitor`, `tastatur`, `pc`, `serverschrank`, `tisch_gross`, `kaffeemaschine`, `theke`, `postfaecher`, `mensa_tisch`, `mensa_bank`, `essensausgabe`, `getraenkeautomat`, `tablett`, `buecherregal`, `lesetisch`, `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
 <!-- /MODELLE -->
 
 ## Skripte
