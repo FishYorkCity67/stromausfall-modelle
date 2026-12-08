@@ -90,7 +90,7 @@ nur der Teil vor dem Punkt.
 ## Modelle
 
 <!-- MODELLE -->
-47 von 68 Modellen, zusammen 15.731 Dreiecke, `models.json` 0,89 MB.
+54 von 68 Modellen, zusammen 18.265 Dreiecke, `models.json` 1,05 MB.
 
 ### Fenster und Türen
 
@@ -148,6 +148,23 @@ nur der Teil vor dem Punkt.
 | <img src="previews/theke.png" width="128" alt="Küchenzeile"> | **Küchenzeile**<br>`theke` | 422 / 1200 | 2,00 × 0,61 × 1,18 | chrom, holz, lack, metall, plastik |
 | <img src="previews/postfaecher.png" width="128" alt="Lehrer-Postfächer"> | **Lehrer-Postfächer**<br>`postfaecher` | 238 / 1200 | 2,00 × 0,35 × 0,90 | holz, plastik, schild |
 
+### Mensa
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/mensa_tisch.png" width="128" alt="Mensatisch"> | **Mensatisch**<br>`mensa_tisch` | 156 / 1200 | 2,40 × 0,80 × 0,76 | holz, metall, plastik |
+| <img src="previews/mensa_bank.png" width="128" alt="Mensabank"> | **Mensabank**<br>`mensa_bank` | 188 / 1200 | 2,30 × 0,30 × 0,46 | holz, metall, plastik |
+| <img src="previews/essensausgabe.png" width="128" alt="Essensausgabe"> | **Essensausgabe**<br>`essensausgabe` | 676 / 1200 | 2,00 × 0,70 × 1,41 | chrom, glas, metall, plastik |
+| <img src="previews/getraenkeautomat.png" width="128" alt="Getränkeautomat"> | **Getränkeautomat**<br>`getraenkeautomat` | 976 / 1200 | 0,90 × 0,81 × 1,85 | lack, leuchtend, metall, plastik |
+| <img src="previews/tablett.png" width="128" alt="Tablett"> | **Tablett**<br>`tablett` | 156 / 1200 | 0,40 × 0,28 × 0,02 | plastik |
+
+### Bibliothek
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/buecherregal.png" width="128" alt="Bücherregal"> | **Bücherregal**<br>`buecherregal` | 204 / 500 | 1,00 × 0,44 × 1,95 | buecher, holz, plastik, schild |
+| <img src="previews/lesetisch.png" width="128" alt="Lesetisch"> | **Lesetisch**<br>`lesetisch` | 178 / 1200 | 1,80 × 0,80 × 0,76 | holz, metall, plastik |
+
 ### Verlorene Sachen
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
@@ -164,7 +181,7 @@ nur der Teil vor dem Punkt.
 | <img src="previews/ball.png" width="128" alt="Fußball"> | **Fußball**<br>`ball` | 360 / 400 | 0,216 × 0,220 × 0,220 | plastik |
 | <img src="previews/batterie.png" width="128" alt="Batterie (Typ D)"> | **Batterie (Typ D)**<br>`batterie` | 240 / 400 | 0,100 × 0,046 × 0,045 | chrom, lack, metall |
 
-Noch nicht fertig (21): `mensa_tisch`, `mensa_bank`, `essensausgabe`, `getraenkeautomat`, `tablett`, `buecherregal`, `lesetisch`, `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
+Noch nicht fertig (14): `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
 <!-- /MODELLE -->
 
 ## Skripte
