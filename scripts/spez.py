@@ -95,7 +95,8 @@ _LISTE = [
     _m("serverschrank", "Serverschrank", "Fachräume", "frei", 1200, (-0.40, -0.425, 0.0, 0.40, 0.425, 2.0), 0.02),
     _m("tisch_gross", "Konferenztisch-Modul", "Fachräume", "frei", 1200, (-1.0, -0.50, 0.0, 1.0, 0.50, 0.76), 0.01),
     _m("kaffeemaschine", "Kaffeemaschine", "Fachräume", "frei", 1200, (-0.175, -0.21, 0.0, 0.175, 0.21, 0.45), 0.02),
-    _m("theke", "Küchenzeile", "Fachräume", "frei", 1200, (-1.0, -0.30, 0.0, 1.0, 0.30, 0.90), 0.03),
+    # Arbeitsplatte auf 0,90 wie bei der Laborbank; die Armatur ragt darüber
+    _m("theke", "Küchenzeile", "Fachräume", "frei", 1200, (-1.0, -0.30, 0.0, 1.0, 0.30, N), 0.03),
     _m("postfaecher", "Lehrer-Postfächer", "Fachräume", "wand", 1200, (-1.0, -0.35, 1.0, 1.0, 0.0, 1.90), 0.01),
     # --- Mensa -----------------------------------------------------------------------
     _m("mensa_tisch", "Mensatisch", "Mensa", "frei", 1200, (-1.20, -0.40, 0.0, 1.20, 0.40, 0.76), 0.01),

@@ -92,8 +92,10 @@ def hex_lin(farbe):
     return tuple(out)
 
 
-def material(typ, farbe, name=None, emit=None):
-    """Material „typ.name“ (Blender braucht eindeutige Namen; exportiert wird nur „typ“)."""
+def material(typ, farbe, name=None, emit=None, alpha=None):
+    """Material „typ.name“ (Blender braucht eindeutige Namen; exportiert wird nur „typ“).
+    alpha < 1 macht das Material nur in Blender (Vorschau, GLB) durchsichtig, z. B. das Aquarienglas;
+    in models.json steht es nicht."""
     if typ not in spez.MATERIALIEN:
         raise ValueError("unbekannter Materialtyp %r" % typ)
     hx = hex_norm(farbe)
@@ -113,18 +115,26 @@ def material(typ, farbe, name=None, emit=None):
     mat["farbe"] = hx
     if typ == "leuchtend" or emit:
         mat["emit"] = float(emit)
-    _material_einrichten(mat, typ, hx, float(emit))
+    if alpha is not None:
+        mat["alpha"] = float(alpha)
+    _material_einrichten(mat, typ, hx, float(emit), float(mat.get("alpha", 1.0)))
     return mat
 
 
-def _material_einrichten(mat, typ, hx, emit):
+def _material_einrichten(mat, typ, hx, emit, alpha=1.0):
     lin = hex_lin(hx)
     rau, metall, lack = LOOK[typ]
     try:
         mat.use_nodes = True
     except (AttributeError, TypeError):
         pass
-    mat.diffuse_color = (*lin, 1.0)
+    if alpha < 1.0:
+        for attr, wert in (("surface_render_method", 'BLENDED'), ("blend_method", 'BLEND')):
+            try:
+                setattr(mat, attr, wert)
+            except (AttributeError, TypeError):
+                pass
+    mat.diffuse_color = (*lin, alpha)
     mat.roughness = rau
     mat.metallic = metall
     mat.use_backface_culling = True          # verdrehte Flächen fallen in den Vorschauen auf
@@ -147,6 +157,8 @@ def _material_einrichten(mat, typ, hx, emit):
     if "Emission Color" in inp:
         inp["Emission Color"].default_value = (*lin, 1.0)
         inp["Emission Strength"].default_value = emit * VORSCHAU_EMIT if emit > 0 else 0.0
+    if "Alpha" in inp:
+        inp["Alpha"].default_value = alpha
 
 
 # ------------------------------------------------------------------------------
@@ -771,6 +783,57 @@ class Modell:
         obj["stromausfall"] = 1
         coll.objects.link(obj)
         return obj
+
+
+# ------------------------------------------------------------------------------
+# Bausteine aus mehreren Teilen
+# ------------------------------------------------------------------------------
+
+
+def platte_mit_ausschnitt(m, a, b, loch, mat, fase=0.004):
+    """Platte zwischen den Ecken a und b mit rechteckigem Ausschnitt loch = (x0, y0, x1, y1), z. B. für ein
+    Spülbecken. Vier Stücke ohne Flächen zum Ausschnitt hin (die Beckenwände decken ihn); Fase oben außen."""
+    x0, y0, z0 = a
+    x1, y1, z1 = b
+    lx0, ly0, lx1, ly1 = loch
+    k = "-x&+z +x&+z -y&+z +y&+z"
+    m.quader((x0, y0, z0), (lx0, y1, z1), mat, fase=fase, kanten=k, ohne="+x -z")
+    m.quader((lx1, y0, z0), (x1, y1, z1), mat, fase=fase, kanten=k, ohne="-x -z")
+    if ly0 > y0:
+        m.quader((lx0, y0, z0), (lx1, ly0, z1), mat, fase=fase, kanten=k, ohne="-x +x +y -z")
+    if ly1 < y1:
+        m.quader((lx0, ly1, z0), (lx1, y1, z1), mat, fase=fase, kanten=k, ohne="-x +x -y -z")
+
+
+def becken(m, loch, z_oben, z_unten, mat, boden_mat=None):
+    """Rechteckiges Becken unter einem Ausschnitt: Boden und vier Wände, alle nach innen sichtbar."""
+    lx0, ly0, lx1, ly1 = loch
+    m.rf("+z", z_unten, (lx0, lx1), (ly0, ly1), boden_mat or mat)
+    m.rf("+x", lx0, (ly0, ly1), (z_unten, z_oben), mat)
+    m.rf("-x", lx1, (ly0, ly1), (z_unten, z_oben), mat)
+    m.rf("+y", ly0, (lx0, lx1), (z_unten, z_oben), mat)
+    m.rf("-y", ly1, (lx0, lx1), (z_unten, z_oben), mat)
+
+
+def platte3d(m, ecken, dicke, mat, oben=None, glatt=None):
+    """Flache Platte aus einem konvexen Vieleck im Raum, dicke senkrecht dazu (je zur Hälfte nach beiden Seiten).
+    oben: Richtung, in die die erste Deckfläche zeigen soll (sonst wie der Umlauf der Ecken)."""
+    P = [V(p) for p in ecken]
+    n = V((0.0, 0.0, 0.0))
+    for i in range(len(P)):
+        n += P[i].cross(P[(i + 1) % len(P)])
+    if oben is not None and n.dot(V(oben)) < 0:
+        P.reverse()
+        n = -n
+    n.normalize()
+    h = n * (dicke / 2)
+    k = len(P)
+    punkte = [tuple(p + h) for p in P] + [tuple(p - h) for p in P]
+    flaechen = [list(range(k)), list(range(2 * k - 1, k - 1, -1))]
+    for i in range(k):
+        j = (i + 1) % k
+        flaechen.append([k + i, k + j, j, i])
+    m.netz(punkte, flaechen, mat, glatt=glatt)
 
 
 def _kante_passt(token, namen, achse):

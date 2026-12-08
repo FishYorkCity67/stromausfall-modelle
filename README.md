@@ -90,7 +90,7 @@ nur der Teil vor dem Punkt.
 ## Modelle
 
 <!-- MODELLE -->
-35 von 68 Modellen, zusammen 9.490 Dreiecke, `models.json` 0,51 MB.
+47 von 68 Modellen, zusammen 15.731 Dreiecke, `models.json` 0,89 MB.
 
 ### Fenster und Türen
 
@@ -131,6 +131,23 @@ nur der Teil vor dem Punkt.
 | <img src="previews/wanduhr.png" width="128" alt="Wanduhr"> | **Wanduhr**<br>`wanduhr` | 234 / 1200 | 0,38 × 0,06 × 0,38 | lack, plastik, schild |
 | <img src="previews/schrank.png" width="128" alt="Klassenschrank"> | **Klassenschrank**<br>`schrank` | 158 / 1200 | 2,00 × 0,50 × 1,09 | chrom, holz, metall |
 
+### Fachräume
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/laborbank.png" width="128" alt="Laborbank (Bio)"> | **Laborbank (Bio)**<br>`laborbank` | 680 / 1200 | 2,60 × 0,80 × 1,20 | chrom, lack, metall, plastik |
+| <img src="previews/hocker.png" width="128" alt="Laborhocker"> | **Laborhocker**<br>`hocker` | 418 / 1200 | 0,34 × 0,34 × 0,62 | holz, metall, plastik |
+| <img src="previews/skelett.png" width="128" alt="Skelett"> | **Skelett**<br>`skelett` | 1453 / 1500 | 0,48 × 0,54 × 1,87 | metall, plastik |
+| <img src="previews/aquarium.png" width="128" alt="Aquarium"> | **Aquarium**<br>`aquarium` | 660 / 1200 | 2,00 × 0,60 × 1,60 | glas, holz, leuchtend, plastik |
+| <img src="previews/monitor.png" width="128" alt="Monitor"> | **Monitor**<br>`monitor` | 148 / 1200 | 0,48 × 0,18 × 0,41 | chrom, leuchtend, metall, plastik |
+| <img src="previews/tastatur.png" width="128" alt="Tastatur"> | **Tastatur**<br>`tastatur` | 444 / 1200 | 0,40 × 0,16 × 0,02 | plastik |
+| <img src="previews/pc.png" width="128" alt="PC"> | **PC**<br>`pc` | 152 / 1200 | 0,20 × 0,45 × 0,45 | chrom, leuchtend, metall, plastik |
+| <img src="previews/serverschrank.png" width="128" alt="Serverschrank"> | **Serverschrank**<br>`serverschrank` | 824 / 1200 | 0,80 × 0,85 × 2,00 | leuchtend, metall, plastik |
+| <img src="previews/tisch_gross.png" width="128" alt="Konferenztisch-Modul"> | **Konferenztisch-Modul**<br>`tisch_gross` | 280 / 1200 | 2,00 × 1,00 × 0,76 | holz, metall, plastik |
+| <img src="previews/kaffeemaschine.png" width="128" alt="Kaffeemaschine"> | **Kaffeemaschine**<br>`kaffeemaschine` | 522 / 1200 | 0,33 × 0,41 × 0,46 | chrom, keramik, leuchtend, metall, plastik |
+| <img src="previews/theke.png" width="128" alt="Küchenzeile"> | **Küchenzeile**<br>`theke` | 422 / 1200 | 2,00 × 0,61 × 1,18 | chrom, holz, lack, metall, plastik |
+| <img src="previews/postfaecher.png" width="128" alt="Lehrer-Postfächer"> | **Lehrer-Postfächer**<br>`postfaecher` | 238 / 1200 | 2,00 × 0,35 × 0,90 | holz, plastik, schild |
+
 ### Verlorene Sachen
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
@@ -147,7 +164,7 @@ nur der Teil vor dem Punkt.
 | <img src="previews/ball.png" width="128" alt="Fußball"> | **Fußball**<br>`ball` | 360 / 400 | 0,216 × 0,220 × 0,220 | plastik |
 | <img src="previews/batterie.png" width="128" alt="Batterie (Typ D)"> | **Batterie (Typ D)**<br>`batterie` | 240 / 400 | 0,100 × 0,046 × 0,045 | chrom, lack, metall |
 
-Noch nicht fertig (33): `laborbank`, `hocker`, `skelett`, `aquarium`, `monitor`, `tastatur`, `pc`, `serverschrank`, `tisch_gross`, `kaffeemaschine`, `theke`, `postfaecher`, `mensa_tisch`, `mensa_bank`, `essensausgabe`, `getraenkeautomat`, `tablett`, `buecherregal`, `lesetisch`, `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
+Noch nicht fertig (21): `mensa_tisch`, `mensa_bank`, `essensausgabe`, `getraenkeautomat`, `tablett`, `buecherregal`, `lesetisch`, `kabine`, `kabinen_tuer`, `toilette`, `waschbecken`, `spiegel`, `handtuchspender`, `regal_metall`, `karton_s`, `karton_m`, `karton_l`, `werkbank`, `werkzeugkasten`, `farbeimer`, `putzeimer`
 <!-- /MODELLE -->
 
 ## Skripte
